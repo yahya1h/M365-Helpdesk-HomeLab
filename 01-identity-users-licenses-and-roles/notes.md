@@ -2,7 +2,7 @@
 
 **Objective:** Create the lab users, give the service desk account a least-privilege admin role, and work three identity tickets (T1 to T3) in ServiceNow from report to resolution.
 
-*Tickets are simulated and logged on behalf of fictional users on a ServiceNow personal developer instance. ServiceNow and Microsoft 365 are not connected, so every fix was done by hand in the Microsoft admin centers. To create the user-side symptoms and confirmations I used the test accounts myself; the work notes are written from the technician's side. Each ticket is written up below.*
+*Tickets are simulated and logged on behalf of fictional users on a ServiceNow personal developer instance. ServiceNow and Microsoft 365 are not connected, so every fix was done by hand in the Microsoft admin centers. To create the user-side symptoms and confirmations I used the test accounts myself; the work notes are written from the technician's side. The screenshots show each ticket record, and the sections below explain the reasoning behind it.*
 
 ## Steps
 
@@ -22,35 +22,17 @@
 
 2. Assigned Alex Carter the **Helpdesk Administrator** role and registered Microsoft Authenticator for him (security defaults force admin accounts to register). Then tested what the role allows: Alex could reset a standard user's password (T1 below), but was blocked from resetting the Global Admin's password and from creating a user.
 
-3. Worked three tickets, each raised in ServiceNow as the user would describe it, investigated, fixed in Microsoft 365, verified and resolved (T1 to T3 below).
+3. Worked three tickets, each raised in ServiceNow as the user would describe it, investigated, fixed in Microsoft 365, verified and resolved.
 
 ## Tickets
 
 ### T1 (INC0010005): Sarah can't sign in, forgot password
 
-| Field | Value |
-|---|---|
-| Short description | Account - Sarah Mills cannot sign in (forgot password) |
-| Caller | Sarah Mills |
-| Category | Inquiry / Help |
-| Impact / Urgency | 3 - Low / 2 - Medium |
-| Priority (calculated) | 4 - Low |
-| Assignment | Service Desk, moved to In Progress |
+"I can't sign in" could mean several things: a wrong password, an expired password, a blocked account, a failed MFA prompt or a missing license. The sign-in log narrows it down in one look. Error 50126 is Entra saying the username or password didn't validate, and the authentication requirement of single-factor shows Sarah never got as far as MFA. That rules out a blocked account and an MFA problem, so the account itself was fine and only the password needed fixing.
 
-**Check:** Entra sign-in log shows two failed sign-ins for sarah.mills with error 50126 (invalid username or password) and "Single-factor authentication" as the requirement.
+**Why this fix:** I reset the password to a temporary one with a forced change at first sign-in, so the only person who ever knows the permanent password is Sarah. Alex could do this because Helpdesk Administrator covers password resets for standard users, which is the least privilege the task needs. He couldn't do the same for the Global Admin (step 2).
 
-**Finding:** Wrong password entered. The account was not blocked.
-
-**Action:** Reset Sarah's password as Alex Carter (Helpdesk Administrator), with a temporary password and a forced change at first sign-in.
-
-**Verification:** Signed in as Sarah with the new password and set a permanent one.
-
-**Customer comment:** "Hi Sarah, I've reset your password. Please sign in with the temporary one and choose a new password. Let me know if it still doesn't work."
-
-**Resolution notes:**
-- Cause: user entered an incorrect password (Entra sign-in log, error 50126). Account not blocked.
-- Fix: password reset by alex.carter (Helpdesk Administrator); temporary password given to user by phone, change required at first sign-in.
-- Verification: signed in as the user with the new password and set a permanent one.
+**In a real helpdesk:** I'd confirm the caller's identity first, for example with a callback to a number on file, because password resets are exactly what attackers ask helpdesks for. The temporary password should reach the user through a channel an attacker wouldn't control, not by email to the account being reset. Many companies also let users reset their own passwords through self-service password reset, which removes most of these tickets. I didn't set that up in this lab.
 
 ![Entra sign-in log detail for Sarah Mills showing status Failure and error code 50126](Screenshots%201%20-%20Identity/t1-s2-sarah-signin-error.png)
 
@@ -60,33 +42,19 @@
 
 ![INC0010005 notes tab showing the work notes, customer comment and resolution notes](Screenshots%201%20-%20Identity/t1-s3-resolved-ticket-2.png)
 
-*The solution: the resolved ticket, with my check, finding, action and verification in the work notes.*
+*The solution: the resolved ticket.*
 
 ### T2 (INC0010008): request to remove the old MFA method after a new phone
 
 Under security defaults Sarah was never asked for MFA when she signed in, so I could not reproduce a lockout. I ran this as a request instead: Sarah could sign in the whole time and asked for her old method to be removed.
 
-| Field | Value |
-|---|---|
-| Short description | Request: Authentication - Remove old MFA method after getting new phone |
-| Caller | Sarah Mills |
-| Category | Inquiry / Help |
-| Impact / Urgency | 3 - Low / 3 - Low |
-| Priority (calculated) | 4 - Low |
-| Assignment | Service Desk, moved to In Progress |
+**What I checked:** Sarah's Authentication methods page lists each registered method with its device and last-used date. That is how you confirm which registration is the old one, which matters when a user has more than one method and you must remove the right one.
 
-**Reported:** "I'm getting a new phone. Can you remove my authenticator from my old one so I can set it up on the new one?"
+**Why this fix:** I deleted the single old method, not the broader "Require re-register" option, because it removes exactly what the ticket asks for and the result is visible straight away. Sarah then registered Authenticator again as her "new phone" (in the lab, the same handset with a fresh registration).
 
-**Check:** Sarah's Authentication methods page shows Microsoft Authenticator (iPhone 11) registered and set as her default sign-in method.
+**Why Authentication Administrator:** LabAdmin gave Alex that role for this ticket instead of making him a Global Admin. That keeps to least privilege: one extra role for one task. In a real company the role would normally already be assigned by an admin.
 
-**Action:** LabAdmin assigned Alex the **Authentication Administrator** role for this ticket, instead of using Global Admin. As Alex, I deleted Sarah's old Authenticator method. Sarah then registered Authenticator again as her "new phone" (in the lab, the same handset with a fresh registration).
-
-**Verification:** The re-registered method is listed on Sarah's Authentication methods page and a test approval succeeded.
-
-**Resolution notes:**
-- Cause: Sarah's old MFA method (Microsoft Authenticator on previous phone) was still registered on her account after she got a new phone.
-- Fix: removed the old Authenticator method as Alex Carter (Authentication Administrator, assigned by LabAdmin during this ticket); Sarah re-registered Authenticator on her new phone.
-- Verification: re-registered Authenticator method listed on Sarah's Authentication methods page; test approval succeeded.
+**In a real helpdesk:** Removing someone's second factor is one of the riskier things a helpdesk does, because it is exactly what an attacker would want, so identity verification matters even more here than for a password reset. In a tenant that enforces MFA for everyone, a real lost-phone ticket would also be urgent, because the user is locked out until a new method is registered. As I understand it, a Temporary Access Pass is the usual way to let them in to register one. I didn't set that up or test it.
 
 ![Sarah Mills authentication methods page showing Microsoft Authenticator on an iPhone 11](Screenshots%201%20-%20Identity/t2-s1-authmethod.png)
 
@@ -100,38 +68,17 @@ Under security defaults Sarah was never asked for MFA when she signed in, so I c
 
 ![INC0010008 notes tab showing the resolution notes](Screenshots%201%20-%20Identity/t2-s3-resolved-ticket-2.png)
 
-*The resolved request, with cause, fix and verification in the resolution notes.*
+*The resolved request.*
 
 ### T3 (INC0010010): Sarah can't open Outlook
 
 To create the fault I removed Sarah's Business Premium license as LabAdmin.
 
-| Field | Value |
-|---|---|
-| Short description | Outlook - Sarah Mills - cannot open Outlook |
-| Caller | Sarah Mills |
-| Category | Software (Email) |
-| Impact / Urgency | 3 - Low / 1 - High |
-| Priority (calculated) | 3 - Moderate |
+**What pointed to the cause:** The message Sarah sees, "Something went wrong", says nothing useful, but the details underneath name `OwaUserHasNoMailboxAndNoLicenseAssignedException`. It also shows where the failure happened: the error comes from Outlook on the web itself, so Sarah had already signed in. That ruled out the password and MFA causes from T1 and T2 and left licensing. The Active users list showing Sarah as Unlicensed confirmed it.
 
-**Reported:** "Hi, I'm unable to open outlook, I tried refreshing the page and signing-in again but I'm just met with an error page"
+**Why this fix:** A license is what gives a user a mailbox and the Office apps, so restoring the license restores them. Nothing about her account, password or roles needed to change.
 
-**Checks:**
-- Outlook on the web shows "Something went wrong", and the error details name `OwaUserHasNoMailboxAndNoLicenseAssignedException`.
-- In the Microsoft 365 admin center, Sarah has no license assigned: the Active users list shows her as Unlicensed.
-
-**Finding:** Sarah's Microsoft 365 Business Premium license had been removed, so she had no mailbox access.
-
-**Action:** Assigned Microsoft 365 Business Premium to Sarah as LabAdmin.
-
-**Verification:** Her account shows Business Premium assigned, and Sarah confirmed Outlook on the web opens her mailbox.
-
-**Customer comment:** "Hi Sarah, your Microsoft 365 license had been removed, which stopped Outlook opening. I have restored it. It can take up to 15 minutes to take effect. Please close and reopen Outlook and let me know if it still does not work."
-
-**Resolution notes:**
-- Cause: Sarah's Microsoft 365 Business Premium license had been removed, so she had no mailbox access.
-- Fix: reassigned the license as LabAdmin.
-- Verification: Sarah confirmed her mailbox opens after the license was restored.
+**In a real helpdesk:** I'd check Service health before touching the account, because "Outlook won't open" can also be an outage affecting many users. License changes usually belong to an admin role with licensing permissions, so the ticket might need escalating. Changes can also take a few minutes to apply, so I'd ask the user to retry before assuming the fix failed. Here I confirmed the result myself with the test account, where a real user would confirm it.
 
 ![Outlook on the web error page showing OwaUserHasNoMailboxAndNoLicenseAssignedException](Screenshots%201%20-%20Identity/t3-s1-outlook-error.png)
 
@@ -162,10 +109,7 @@ To create the fault I removed Sarah's Business Premium license as LabAdmin.
 
 ## What I learned
 
+- **The same complaint can fail at different layers.** "Sarah can't get in" was a wrong password in T1, a stale MFA method in T2 and a missing license in T3. Each leaves different evidence, so I read the evidence before choosing a fix.
 - **A license and a role are different things.** A license gives a user a product, like a mailbox. A role gives administrative power. T3 was a missing license, and Alex's limits in step 2 were about his role.
-- **Least privilege.** Helpdesk Administrator can reset a standard user's password, but not the Global Admin's, and it can't create users. A service desk account therefore can't be used to take over the tenant. For T2 I gave Alex one extra role instead of making him Global Admin.
-- **The sign-in log says why a sign-in failed.** Error 50126 means the credentials were wrong, not that the account was blocked or that MFA failed, so the right fix was a password reset, not unblocking anything.
-- **An MFA reset means removing the old method** so the user can register a new one. A password reset would not have fixed it.
-- **My tenant didn't prompt standard users for MFA at sign-in.** As I understand it, security defaults only prompt standard users when a sign-in looks unusual or risky. That is why I couldn't reproduce a lost-phone lockout and ran T2 as a request. In a tenant that enforces MFA for everyone, the same situation would lock the user out. I didn't test that.
-- **Users see very little; admins can read more.** In T3 the user only sees "Something went wrong", but the error details and the admin center together show the cause.
+- **Tenant defaults decide what you can test.** My tenant didn't prompt standard users for MFA at sign-in. As I understand it, security defaults only prompt standard users when a sign-in looks unusual or risky. That is why I couldn't reproduce a lost-phone lockout and ran T2 as a request. In a tenant that enforces MFA for everyone, the same situation would lock the user out. I didn't test that.
 - **Work notes are internal and comments go to the user.** I kept the technical detail in the work notes and wrote the customer comments in plain English.
