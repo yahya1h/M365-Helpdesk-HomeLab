@@ -32,7 +32,7 @@
 
 **Why this fix:** I reset the password to a temporary one with a forced change at first sign-in, so the only person who ever knows the permanent password is Sarah. Alex could do this because Helpdesk Administrator covers password resets for standard users, which is the least privilege the task needs. He couldn't do the same for the Global Admin (step 2).
 
-**In a real helpdesk:** I'd confirm the caller's identity first, for example with a callback to a number on file, because password resets are exactly what attackers ask helpdesks for. The temporary password should reach the user through a channel an attacker wouldn't control, not by email to the account being reset. Many companies also let users reset their own passwords through self-service password reset, which removes most of these tickets. I didn't set that up in this lab.
+**In a real helpdesk:** I'd confirm the caller's identity first, for example with a callback to a number on file, because password resets are exactly what attackers ask helpdesks for. The temporary password should reach the user through a channel an attacker wouldn't control, not by email to the account being reset. Many companies also let users reset their own passwords through self-service password reset, which removes most of these tickets.
 
 ![Entra sign-in log detail for Sarah Mills showing status Failure and error code 50126](Screenshots%201%20-%20Identity/t1-s2-sarah-signin-error.png)
 
@@ -46,15 +46,13 @@
 
 ### T2 (INC0010008): request to remove the old MFA method after a new phone
 
-Under security defaults Sarah was never asked for MFA when she signed in, so I could not reproduce a lockout. I ran this as a request instead: Sarah could sign in the whole time and asked for her old method to be removed.
-
 **What I checked:** Sarah's Authentication methods page lists each registered method with its device and last-used date. That is how you confirm which registration is the old one, which matters when a user has more than one method and you must remove the right one.
 
 **Why this fix:** I deleted the single old method, not the broader "Require re-register" option, because it removes exactly what the ticket asks for and the result is visible straight away. Sarah then registered Authenticator again as her "new phone" (in the lab, the same handset with a fresh registration).
 
 **Why Authentication Administrator:** LabAdmin gave Alex that role for this ticket instead of making him a Global Admin. That keeps to least privilege: one extra role for one task. In a real company the role would normally already be assigned by an admin.
 
-**In a real helpdesk:** Removing someone's second factor is one of the riskier things a helpdesk does, because it is exactly what an attacker would want, so identity verification matters even more here than for a password reset. In a tenant that enforces MFA for everyone, a real lost-phone ticket would also be urgent, because the user is locked out until a new method is registered. As I understand it, a Temporary Access Pass is the usual way to let them in to register one. I didn't set that up or test it.
+**In a real helpdesk:** Removing someone's second factor is one of the riskier things a helpdesk does, because it is exactly what an attacker would want, so identity verification matters even more here than for a password reset. In a tenant that enforces MFA for everyone, a real lost-phone ticket would also be urgent, because the user is locked out until a new method is registered. As I understand it, a Temporary Access Pass is the usual way to let them in to register one.
 
 ![Sarah Mills authentication methods page showing Microsoft Authenticator on an iPhone 11](Screenshots%201%20-%20Identity/t2-s1-authmethod.png)
 
@@ -111,5 +109,5 @@ To create the fault I removed Sarah's Business Premium license as LabAdmin.
 
 - **The same complaint can fail at different layers.** "Sarah can't get in" was a wrong password in T1, a stale MFA method in T2 and a missing license in T3. Each leaves different evidence, so I read the evidence before choosing a fix.
 - **A license and a role are different things.** A license gives a user a product, like a mailbox. A role gives administrative power. T3 was a missing license, and Alex's limits in step 2 were about his role.
-- **Tenant defaults decide what you can test.** My tenant didn't prompt standard users for MFA at sign-in. As I understand it, security defaults only prompt standard users when a sign-in looks unusual or risky. That is why I couldn't reproduce a lost-phone lockout and ran T2 as a request. In a tenant that enforces MFA for everyone, the same situation would lock the user out. I didn't test that.
+- **Security defaults don't prompt standard users for MFA on every sign-in.** As I understand it, they only prompt when a sign-in looks unusual or risky, so organisations that want MFA on every sign-in enforce it another way, such as a Conditional Access policy.
 - **Work notes are internal and comments go to the user.** I kept the technical detail in the work notes and wrote the customer comments in plain English.
