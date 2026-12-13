@@ -16,7 +16,7 @@
    | david.owen | Finance | Finance Analyst |
    | mark.hughes | Sales | Sales Executive |
 
-   ![Active users list showing the lab users with Microsoft 365 Business Premium assigned](screenshots/t1-s1-users-created.png)
+   ![Active users list showing the lab users with Microsoft 365 Business Premium assigned](Screenshots%201%20-%20Identity/t1-s1-users-created.png)
 
    *The lab users, each with a Business Premium license. The list also shows my admin account.*
 
@@ -52,13 +52,13 @@
 - Fix: password reset by alex.carter (Helpdesk Administrator); temporary password given to user by phone, change required at first sign-in.
 - Verification: signed in as the user with the new password and set a permanent one.
 
-![Entra sign-in log detail for Sarah Mills showing status Failure and error code 50126](screenshots/t1-s2-sarah-signin-error.png)
+![Entra sign-in log detail for Sarah Mills showing status Failure and error code 50126](Screenshots%201%20-%20Identity/t1-s2-sarah-signin-error.png)
 
 *The problem: failure reason and error code 50126 in the sign-in log.*
 
-![Resolved incident INC0010005 showing caller, priority and assignment](screenshots/t1-s3-resolved-ticket-1.png)
+![Resolved incident INC0010005 showing caller, priority and assignment](Screenshots%201%20-%20Identity/t1-s3-resolved-ticket-1.png)
 
-![INC0010005 notes tab showing the work notes, customer comment and resolution notes](screenshots/t1-s3-resolved-ticket-2.png)
+![INC0010005 notes tab showing the work notes, customer comment and resolution notes](Screenshots%201%20-%20Identity/t1-s3-resolved-ticket-2.png)
 
 *The solution: the resolved ticket, with my check, finding, action and verification in the work notes.*
 
@@ -88,17 +88,17 @@ Under security defaults Sarah was never asked for MFA when she signed in, so I c
 - Fix: removed the old Authenticator method as Alex Carter (Authentication Administrator, assigned by LabAdmin during this ticket); Sarah re-registered Authenticator on her new phone.
 - Verification: re-registered Authenticator method listed on Sarah's Authentication methods page; test approval succeeded.
 
-![Sarah Mills authentication methods page showing Microsoft Authenticator on an iPhone 11](screenshots/t2-s1-authmethod.png)
+![Sarah Mills authentication methods page showing Microsoft Authenticator on an iPhone 11](Screenshots%201%20-%20Identity/t2-s1-authmethod.png)
 
 *The old method still registered on Sarah's account.*
 
-![Delete authentication method confirmation for Microsoft Authenticator (iPhone 11)](screenshots/t2-s2-authmethdeleted.png)
+![Delete authentication method confirmation for Microsoft Authenticator (iPhone 11)](Screenshots%201%20-%20Identity/t2-s2-authmethdeleted.png)
 
 *Removing the old method: the confirmation dialog.*
 
-![Incident INC0010008 request to remove the old MFA method, resolved](screenshots/t2-s3-resolved-ticket-1.png)
+![Incident INC0010008 request to remove the old MFA method, resolved](Screenshots%201%20-%20Identity/t2-s3-resolved-ticket-1.png)
 
-![INC0010008 notes tab showing the resolution notes](screenshots/t2-s3-resolved-ticket-2.png)
+![INC0010008 notes tab showing the resolution notes](Screenshots%201%20-%20Identity/t2-s3-resolved-ticket-2.png)
 
 *The resolved request, with cause, fix and verification in the resolution notes.*
 
@@ -133,21 +133,21 @@ To create the fault I removed Sarah's Business Premium license as LabAdmin.
 - Fix: reassigned the license as LabAdmin.
 - Verification: Sarah confirmed her mailbox opens after the license was restored.
 
-![Outlook on the web error page showing OwaUserHasNoMailboxAndNoLicenseAssignedException](screenshots/t3-s1-outlook-error.png)
+![Outlook on the web error page showing OwaUserHasNoMailboxAndNoLicenseAssignedException](Screenshots%201%20-%20Identity/t3-s1-outlook-error.png)
 
 *The problem as the user sees it, with the cause named in the error details.*
 
-![Microsoft 365 admin center active users list showing Sarah Mills as Unlicensed](screenshots/t3-s2-nolicence.png)
+![Microsoft 365 admin center active users list showing Sarah Mills as Unlicensed](Screenshots%201%20-%20Identity/t3-s2-nolicence.png)
 
 *Confirming the cause: Sarah has no license.*
 
-![Sarah Mills licenses and apps panel with Microsoft 365 Business Premium assigned and changes saved](screenshots/t3-s3-licence-fix.png)
+![Sarah Mills licenses and apps panel with Microsoft 365 Business Premium assigned and changes saved](Screenshots%201%20-%20Identity/t3-s3-licence-fix.png)
 
 *The fix: Business Premium assigned again.*
 
-![Incident INC0010010 showing the Outlook ticket for Sarah Mills, resolved](screenshots/t3-s4-resolved-ticket-1.png)
+![Incident INC0010010 showing the Outlook ticket for Sarah Mills, resolved](Screenshots%201%20-%20Identity/t3-s4-resolved-ticket-1.png)
 
-![INC0010010 notes tab showing the work notes, customer comment and resolution notes](screenshots/t3-s4-resolved-ticket-2.png)
+![INC0010010 notes tab showing the work notes, customer comment and resolution notes](Screenshots%201%20-%20Identity/t3-s4-resolved-ticket-2.png)
 
 *The resolved ticket.*
 
