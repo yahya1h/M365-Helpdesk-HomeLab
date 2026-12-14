@@ -6,12 +6,12 @@
 
 1. Created a shared mailbox named **HR Inquiries** with the alias `hrinquiries`, on the tenant's onmicrosoft.com domain.
 
-![HR Inquiries shared mailbox created](screenshots/t4-s1-shared-mailbox-created.png)
+![HR Inquiries shared mailbox created](Screenshots%202%20-%20Email/t4-s1-shared-mailbox-created.png)
 *The HR Inquiries shared mailbox in the mailbox list, with its Delegation tab open.*
 
 2. Added Sarah Mills and Tom Reid as members, then checked the Delegation tab. Both **Send as** and **Read and manage (Full Access)** list two delegates.
 
-![Mailbox delegation settings](screenshots/t4-s2-mailbox-delegate.png)
+![Mailbox delegation settings](Screenshots%202%20-%20Email/t4-s2-mailbox-delegate.png)
 *Delegation tab showing two delegates under both Send as and Read and manage.*
 
 3. Created a mail flow rule named **Test hold rule** that sends messages with `QUARANTINE TEST` in the subject to quarantine, so I could reproduce a held email.
@@ -27,13 +27,13 @@ A shared mailbox is the smallest thing that meets the request. I created it and 
 **In a real helpdesk**
 As I understand it, a technician would check the delegation settings from the admin side and let the user confirm it works on her end, rather than signing in as her. Larger companies usually add a security group as the member instead of named people, so access follows group membership. Confusion between Send as and Send on behalf is a common source of tickets, because recipients see a different sender depending on which one was granted.
 
-![Test message from HR Inquiries received by Alex](screenshots/t4-s3-hr-inquiries-email-sentproof.png)
+![Test message from HR Inquiries received by Alex](Screenshots%202%20-%20Email/t4-s3-hr-inquiries-email-sentproof.png)
 *Alex's inbox showing the test message with HR Inquiries as the sender.*
 
-![INC0010011 resolved, top section](screenshots/t4-s4-ticket-1.png)
+![INC0010011 resolved, top section](Screenshots%202%20-%20Email/t4-s4-ticket-1.png)
 *INC0010011 resolved, with caller, category and priority.*
 
-![INC0010011 resolved, notes](screenshots/t4-s4-ticket-2.png)
+![INC0010011 resolved, notes](Screenshots%202%20-%20Email/t4-s4-ticket-2.png)
 *Work notes, customer comment and resolution notes for INC0010011.*
 
 ## INC0010012: Supplier email not arriving
@@ -47,19 +47,19 @@ Because the message was sitting in quarantine, releasing it to Tom delivered it,
 **In a real helpdesk**
 As I understand it, the quarantine reason decides whether releasing is safe. A message held by a mail flow rule is a policy decision, but one held as spam, phishing or malware should be checked with whoever owns security before it goes to the user. Messages held by a mail flow rule are, as I understand it, visible to admins only, so the user cannot release them and the ticket has to come to someone with the right role.
 
-![Message trace showing the quarantined message](screenshots/t5_6-messagetrace-problem.png)
+![Message trace showing the quarantined message](Screenshots%202%20-%20Email/t5_6-messagetrace-problem.png)
 *Trace results: the supplier message is Quarantined, the internal message is Delivered.*
 
-![Quarantine details for the supplier message](screenshots/t5_6-defender-error.png)
+![Quarantine details for the supplier message](Screenshots%202%20-%20Email/t5_6-defender-error.png)
 *Quarantine details showing the reason as a transport rule and the policy name.*
 
-![Message trace after release](screenshots/t5_6-messagetrace-fix.png)
+![Message trace after release](Screenshots%202%20-%20Email/t5_6-messagetrace-fix.png)
 *Trace after release: both messages show Delivered.*
 
-![INC0010012 resolved, top section](screenshots/t5_6-ticket-1.png)
+![INC0010012 resolved, top section](Screenshots%202%20-%20Email/t5_6-ticket-1.png)
 *INC0010012 resolved, with caller, category and priority.*
 
-![INC0010012 resolved, notes](screenshots/t5_6-ticket-2.png)
+![INC0010012 resolved, notes](Screenshots%202%20-%20Email/t5_6-ticket-2.png)
 *Work notes, customer comment and resolution notes for INC0010012.*
 
 ## Tools / tech used
