@@ -5,16 +5,10 @@
 ## Steps
 
 1. Created a shared mailbox named **HR Inquiries** with the alias `hrinquiries`, on the tenant's onmicrosoft.com domain.
+2. Added Sarah Mills and Tom Reid as members. On the mailbox's Delegation tab, both **Send as (2)** and **Read and manage (Full Access) (2)** list the two users I added, Sarah Mills and Tom Reid.
 
-![HR Inquiries shared mailbox created](Screenshots%202%20-%20Email/t4-s1-shared-mailbox-created.png)
-*The HR Inquiries shared mailbox in the mailbox list, with its Delegation tab open.*
-
-2. Added Sarah Mills and Tom Reid as members, then checked the Delegation tab. Both **Send as** and **Read and manage (Full Access)** list two delegates.
-
-![Mailbox delegation settings](Screenshots%202%20-%20Email/t4-s2-mailbox-delegate.png)
-*Delegation tab showing two delegates under both Send as and Read and manage.*
-
-3. Created a mail flow rule named **Test hold rule** that sends messages with `QUARANTINE TEST` in the subject to quarantine, so I could reproduce a held email.
+![HR Inquiries shared mailbox with its delegation settings](Screenshots%202%20-%20Email/t4-s1-shared-mailbox-created.png)
+*The HR Inquiries shared mailbox, with the Delegation tab showing two delegates under Send as and under Read and manage.*
 
 ## INC0010011: Shared mailbox for HR enquiries
 
@@ -36,6 +30,10 @@ As I understand it, a technician would check the delegation settings from the ad
 ![INC0010011 resolved, notes](Screenshots%202%20-%20Email/t4-s4-ticket-2.png)
 *Work notes, customer comment and resolution notes for INC0010011.*
 
+## Steps: reproducing a held email
+
+1. Created a mail flow rule named **Test hold rule** that sends messages with `QUARANTINE TEST` in the subject to quarantine, so I could reproduce a held email.
+
 ## INC0010012: Supplier email not arriving
 
 **What pointed to the cause**
@@ -47,19 +45,19 @@ Because the message was sitting in quarantine, releasing it to Tom delivered it,
 **In a real helpdesk**
 As I understand it, the quarantine reason decides whether releasing is safe. A message held by a mail flow rule is a policy decision, but one held as spam, phishing or malware should be checked with whoever owns security before it goes to the user. Messages held by a mail flow rule are, as I understand it, visible to admins only, so the user cannot release them and the ticket has to come to someone with the right role.
 
-![Message trace showing the quarantined message](Screenshots%202%20-%20Email/t5_6-messagetrace-problem.png)
+![Message trace showing the quarantined message](Screenshots%202%20-%20Email/t5.6-messagetrace-problem.png)
 *Trace results: the supplier message is Quarantined, the internal message is Delivered.*
 
-![Quarantine details for the supplier message](Screenshots%202%20-%20Email/t5_6-defender-error.png)
+![Quarantine details for the supplier message](Screenshots%202%20-%20Email/t5.6-defender-error.png)
 *Quarantine details showing the reason as a transport rule and the policy name.*
 
-![Message trace after release](Screenshots%202%20-%20Email/t5_6-messagetrace-fix.png)
+![Message trace after release](Screenshots%202%20-%20Email/t5.6-messagetrace-fix.png)
 *Trace after release: both messages show Delivered.*
 
-![INC0010012 resolved, top section](Screenshots%202%20-%20Email/t5_6-ticket-1.png)
+![INC0010012 resolved, top section](Screenshots%202%20-%20Email/t5.6-ticket-1.png)
 *INC0010012 resolved, with caller, category and priority.*
 
-![INC0010012 resolved, notes](Screenshots%202%20-%20Email/t5_6-ticket-2.png)
+![INC0010012 resolved, notes](Screenshots%202%20-%20Email/t5.6-ticket-2.png)
 *Work notes, customer comment and resolution notes for INC0010012.*
 
 ## Tools / tech used
